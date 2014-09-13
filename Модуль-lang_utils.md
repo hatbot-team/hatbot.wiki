@@ -2,6 +2,6 @@
 
 Будет содержать функции для обработки русскоязычных слов, а именно для:
 * [Поиска антонимов](https://github.com/Skird/hatbot/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-lang_utils.antonyms)
-* Поиска синонимов
+* [Поиска синонимов](https://github.com/Skird/hatbot/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-lang_utils.synonyms)
 * Определения однокоренных слов
 * [Получения словоформ](https://github.com/Skird/hatbot/wiki/lang_utils.word_forms)
