@@ -5,8 +5,8 @@
 
 `get_words_with_synonyms()` возвращает `iterable` со всеми словами, у которых имеется хотя бы один синоним.
 
-    >>> len(get_words_with_antonyms())
-    457
+    >>> len(get_words_with_synonyms())
+    13708
 
 `get_synonyms(word)` принимает слово, стоящее в начальной форме, и возвращает `list` его синонимов или пустой список, если таковых не нашлось
 
