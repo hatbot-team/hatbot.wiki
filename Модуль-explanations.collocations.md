@@ -1,4 +1,4 @@
-Модуль explanations.collocations предоставляет интерфейс для работы с объяснениями, сгенерированными при помощи сборника коллокаций.
+Модуль [explanations](https://github.com/Skird/hatbot/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-explanations)`.collocations` предоставляет интерфейс для работы с объяснениями, сгенерированными при помощи сборника коллокаций.
 
 Для работы модуля нужен файл [collocations.txt](https://yadi.sk/i/kucZ1jKbbU6R2) расположенный в папке с модулем.
 
