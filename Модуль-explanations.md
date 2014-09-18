@@ -4,9 +4,14 @@
 
     >>> from explanations.sources import CollocationsSource
     >>> e = CollocationsSource.explain('язык')[0]
-    >>> type(e)
-    <class 'explanations.explanation.Explanation'>
     >>> e
     Заполни пропуск и поставь слово в начальную форму: русском *пропуск*
     >>> print(e)
     Заполни пропуск и поставь слово в начальную форму: русском *пропуск*
+
+    >>> type(e)
+    <class 'explanations.explanation.Explanation'>
+    >>> sys.getsizeof('Заполни пропуск и поставь слово в начальную форму: русском *пропуск*')
+    210
+    >>> sys.getsizeof(e)
+    56
