@@ -2,8 +2,12 @@
 
 `are_cognates(a, b)` возвращает True или False в зависимости от того, однокоренные переданные слова, или нет.
 
-*Будучи заглушкой, сейчас эта функция всегда возвращает False!*
+*Будучи заглушкой, сейчас эта функция всего лишь проверяет, не являются ли аргументы словоформами друг друга!*
 
-    >>> from lang_utils.cognates import are_cognates
-    >>> are_cognates('мама', 'рама')
-    False
+```
+>>> from lang_utils.cognates import are_cognates
+>>> are_cognates('мама', 'рама')
+False
+>>> are_cognates('мама', 'маме')
+True
+```
