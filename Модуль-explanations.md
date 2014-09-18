@@ -11,6 +11,7 @@
 
     >>> type(e)
     <class 'explanations.explanation.Explanation'>
+    >>> import sys
     >>> sys.getsizeof('Заполни пропуск и поставь слово в начальную форму: русском *пропуск*')
     210
     >>> sys.getsizeof(e)
