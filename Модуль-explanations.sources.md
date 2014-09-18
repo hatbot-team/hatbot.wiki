@@ -24,6 +24,7 @@
 ### `class GapExplanationSource(ExplanationSource)`
 
 Предназначен для источников объяснений вида 'spam *пропуск* eggs'. Переопределяет метод `ExplanationSource.represent_explanation` как 
+
     @classmethod
     def represent_explanation(cls, key):
         return cls.gap_prefix(key) + cls.gap_placeholder() + cls.gap_suffix(key)
