@@ -23,10 +23,10 @@
 
 ### `class GapExplanationSource(ExplanationSource)`
 
-Предназначен для источников объяснений вида 'spam *пропуск* eggs'. Переопределяет метод `ExplanationSource.represent_explanation` как 
+Предназначен для источников объяснений вида 'spam \*пропуск\* eggs'. Переопределяет метод `ExplanationSource.represent_explanation` как 
 
     @classmethod
     def represent_explanation(cls, key):
         return cls.gap_prefix(key) + cls.gap_placeholder() + cls.gap_suffix(key)
 
-Таким образом, для использования надо перегрузить методы класса `gap_prefix()` и `gap_suffix()`. `gap_placeholder()` по умолчанию возвращает ' *пропуск* ', и это, видимо, та функция, через которую предполагается возможность настраивать этот самый placeholder. Поэтому переопределять её в наследниках скорее не рекомендуется.
+Таким образом, для использования надо перегрузить методы класса `gap_prefix()` и `gap_suffix()`. `gap_placeholder()` по умолчанию возвращает ' \*пропуск\* ', и это, видимо, та функция, через которую предполагается возможность настраивать этот самый placeholder. Поэтому переопределять её в наследниках скорее не рекомендуется.
