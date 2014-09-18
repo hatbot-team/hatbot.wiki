@@ -15,7 +15,7 @@
 
 `ExplanationSource.explain(cls, word)` возвращает список правильно инициализированных объектов типа [Explanation](https://github.com/Skird/hatbot/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-explanations-%D0%B8-%D0%BA%D0%BB%D0%B0%D1%81%D1%81-Explanation).
 
-`ExplanationSource.explainable_words(cls, word)` должен возвращать список слов, к которым этот источник имеет объяснения. Не будучи переопределённым, этот метод бросает `NotImplementedError`.
+`ExplanationSource.explainable_words(cls, word)` должен возвращать `iterable` слов, к которым этот источник имеет объяснения. Не будучи переопределённым, этот метод бросает `NotImplementedError`.
 
 `ExplanationSource.keys_for(cls, word)` должен возвращать список объектов-ключей, по каждому из которых можно восстановить текст некоторого объяснения. Не будучи переопределённым, этот метод бросает `NotImplementedError`.
 
