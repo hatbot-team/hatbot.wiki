@@ -2,8 +2,8 @@
 
 Доступные на текущий момент источники:
 
-* Источник коллокаций `explanations.sources.CollocationsSource`
-* Источник фразеологизмов [explanations.sources.PhraseologicalSource](https://github.com/Skird/hatbot/wiki/%D0%9A%D0%BB%D0%B0%D1%81%D1%81-explanations.sources.PhraseologicalSource)
+* Источник коллокаций [CollocationsSource](https://github.com/Skird/hatbot/wiki/%D0%9A%D0%BB%D0%B0%D1%81%D1%81-explanations.sources.CollocationsSource)
+* Источник фразеологизмов [PhraseologicalSource](https://github.com/Skird/hatbot/wiki/%D0%9A%D0%BB%D0%B0%D1%81%D1%81-explanations.sources.PhraseologicalSource)
 
 ## Интерфейс источника объяснений
 
