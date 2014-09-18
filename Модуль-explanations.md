@@ -1,7 +1,12 @@
-Модуль `explanations` содержит набор подмодулей, дающих доступ к готовым объяснениям.
+Модуль `explanations` содержит класс `Explanation`, хранящий информацию об объяснении, и подмодуль `sources`, содержащий источники объяснений.
 
-Типы объяснений:
-* [На основе коллокаций](https://github.com/Skird/hatbot/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-explanations.collocations)
-* На основе синонимов
-* На основе антонимов
-* [На основе фразеологизмов](https://github.com/Skird/hatbot/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-explanations.phraseologism)
+Экземпляры класса `Explanation` содержат ссылку на источник объяснения и ключ, позволяющий восстановить текст объяснения. Текст получается вызовом встроенной функции `repr`, поэтому экземпляр класса можно, например, выводить функцией `print`, как есть:
+
+    >>> from explanations.sources import CollocationsSource
+    >>> e = CollocationsSource.explain('язык')[0]
+    >>> type(e)
+    <class 'explanations.explanation.Explanation'>
+    >>> e
+    Заполни пропуск и поставь слово в начальную форму: русском *пропуск*
+    >>> print(e)
+    Заполни пропуск и поставь слово в начальную форму: русском *пропуск*
