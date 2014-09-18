@@ -1,0 +1,31 @@
+Модуль [explanations](https://github.com/Skird/hatbot/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-explanations-%D0%B8-%D0%BA%D0%BB%D0%B0%D1%81%D1%81-Explanation)`.sources` содержит базовые классы, описывающие источники объяснений, и их реализации.
+
+Доступные на текущий момент источники:
+
+* Источник коллокаций `explanations.sources.CollocationsSource`
+* Источник фразеологизмов `explanations.sources.PhraseologicalSource`
+
+## Интерфейс источника объяснений
+
+На текущий момент все методы в интерфейсе источников -- методы класса.
+
+### `class ExplanationSource`
+
+Базовый класс для всех источников объяснений. Чтобы создать новый источник, нужно отнаследоваться от этого класса и переопределить методы класса `explainable_words`, `keys_for` и `represent_explanation`.
+
+`ExplanationSource.explain(cls, word)` возвращает список правильно инициализированных объектов типа [Explanation](https://github.com/Skird/hatbot/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-explanations-%D0%B8-%D0%BA%D0%BB%D0%B0%D1%81%D1%81-Explanation).
+
+`ExplanationSource.explainable_words(cls, word)` должен возвращать список слов, к которым этот источник имеет объяснения. Не будучи переопределённым, этот метод бросает `NotImplementedError`.
+
+`ExplanationSource.keys_for(cls, word)` должен возвращать список объектов-ключей, по каждому из которых можно восстановить текст некоторого объяснения. Не будучи переопределённым, этот метод бросает `NotImplementedError`.
+
+`ExplanationSource.represent_explanation(cls, key)` должен по объекту из списка, который когда-то (возможно, не в этот запуск программы) вернула функция `keys_for`, вернуть строку, которая и будет объяснением, предназначенным пользователю.
+
+### `class GapExplanationSource(ExplanationSource)`
+
+Предназначен для источников объяснений вида 'spam *пропуск* eggs'. Переопределяет метод `ExplanationSource.represent_explanation` как 
+    @classmethod
+    def represent_explanation(cls, key):
+        return cls.gap_prefix(key) + cls.gap_placeholder() + cls.gap_suffix(key)
+
+Таким образом, для использования надо перегрузить методы `gap_prefix()` и `gap_suffix()`. `gap_placeholder()` по умолчанию возвращает ' *пропуск* ', и это, видимо, та функция, через которую предполагается возможность настраивать этот самый placeholder. Поэтому переопределять её в наследниках скорее не рекомендуется.
