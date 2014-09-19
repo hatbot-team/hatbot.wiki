@@ -23,3 +23,7 @@
 >>> sys.getsizeof(repr(e))
 124
 ```
+
+`__init__(self, source_class, key)` -- конструктор, принимающий ссылку на класс-наследник [ExplanationSource](https://github.com/Skird/hatbot/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-explanations.sources) и ключ -- идентификатор объяснения для этого источника объяснений.
+
+Впрочем, не вполне видна необходимость вызывать конструктор явно, предполагается, что это будет делать исключительно метод `ExplanationSource.explain`.
