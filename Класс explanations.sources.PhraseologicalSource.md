@@ -6,10 +6,10 @@
 
 Пример использования:
 
-```
-        >>> from explanations.sources import PhraseologicalSource
-        >>> PhraseologicalSource.explain('голод')
-        [ *пропуск* не тетка]
-        >>> PhraseologicalSource.explain('полка')
-        [Класть зубы на *пропуск* , Положить зубы на *пропуск* ]
+```python3
+>>> from explanations.sources import PhraseologicalSource
+>>> PhraseologicalSource.explain('голод')
+[ *пропуск* не тетка]
+>>> PhraseologicalSource.explain('полка')
+[Класть зубы на *пропуск* , Положить зубы на *пропуск* ]
 ```
