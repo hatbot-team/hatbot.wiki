@@ -1,21 +1,25 @@
-# Модуль lang_utils.synonyms
-Подмодуль модуля [lang_utils](https://github.com/Skird/hatbot/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-lang_utils). Содержит функцию для получения синонимов слова.
+Класс [explanations.sources](https://github.com/Skird/hatbot/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-explanations.sources)`.AntonymSource` обеспечивает возможность получения списка антонимов для данного слова и объяснения на их основе.
 
-Для работы модуля пока нужен файл [synonyms.txt](https://yadi.sk/i/-AGkFkfRbTj8c), лежащий в директории модуля
+Для работы модуля необходимо наличие файла [synonyms.txt](https://yadi.sk/i/-AGkFkfRbTj8c) в директории `explanations/sources/synonyms`. 
 
-`get_words_with_synonyms()` возвращает `iterable` со всеми словами, у которых имеется хотя бы один синоним.
+Класс реализует интерфейс `ExplanationSource`. Ключом объяснения является само слово.
 
-    >>> len(get_words_with_synonyms())
-    13708
+```python3
+        >>> from explanations.sources import SynonymSource
+        >>> SynonymSource.explain('богомолье')
+        [синоним к словам богослужение, священнодействие]
+        >>> SynonymSource.explain('адский')
+        []
+```
 
 `get_synonyms(word)` принимает слово, стоящее в начальной форме, и возвращает `list` его синонимов или пустой список, если таковых не нашлось
 
-```
->>> import synonyms
->>> synonyms.get_synonyms('богомолье')
+```python3
+>>> from explanations.sources import SynonymSource
+>>> SynonymSource.get_synonyms('богомолье')
 ['богослужение', 'священнодействие']
->>> synonyms.get_synonyms('адский')
+>>> SynonymSource.get_synonyms('адский')
 ['невыносимый', 'каторжный', 'дьявольский', 'сатанинский', 'анафемский', 'инфернальный']
->>> synonyms.get_synonyms('рыба')
+>>> SynonymSource.get_synonyms('рыба')
 []
 ```
