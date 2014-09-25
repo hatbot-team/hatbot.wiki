@@ -4,4 +4,4 @@
 
 запрос к `/explain_plain?word=some` возвращает объяснение к слову some.
 
-запрос к `/explain?word=some` возвращает JSON-объект (попросту словарь), смотри формат в исходнике.
+запрос к `/explain?word=some` возвращает JSON-объект (попросту словарь), смотри формат в [исходнике](https://github.com/Skird/hatbot/blob/master/server/ExplanationServer.py).
