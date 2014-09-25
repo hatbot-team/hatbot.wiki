@@ -4,6 +4,7 @@
 
 * Источник коллокаций [CollocationsSource](https://github.com/Skird/hatbot/wiki/%D0%9A%D0%BB%D0%B0%D1%81%D1%81-explanations.sources.CollocationsSource)
 * Источник фразеологизмов [PhraseologicalSource](https://github.com/Skird/hatbot/wiki/%D0%9A%D0%BB%D0%B0%D1%81%D1%81-explanations.sources.PhraseologicalSource)
+* Источник антонимов [AntonymSource](https://github.com/Skird/hatbot/wiki/%D0%9A%D0%BB%D0%B0%D1%81%D1%81-explanations.sources.antonyms)
 
 ## Интерфейс источника объяснений
 
