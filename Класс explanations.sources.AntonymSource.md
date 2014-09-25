@@ -1,4 +1,4 @@
-Класс [explanations.sources](https://github.com/Skird/hatbot/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-explanations.sources)`.Antonym` обеспечивает возможность получения списка антонимов для данного слова и объяснения на их основе.
+Класс [explanations.sources](https://github.com/Skird/hatbot/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-explanations.sources)`.AntonymSource` обеспечивает возможность получения списка антонимов для данного слова и объяснения на их основе.
 
 Для работы модуля необходимо наличие файла [antonyms.txt](https://www.dropbox.com/s/xv3fxunlfdome3f/antonyms.txt?dl=0) в директории `explanations/sources/antonyms`. 
 
