@@ -17,9 +17,9 @@
 Для возможных нужд, напрямую не связанных с объяснениями, реализован метод `get_antonyms(word)`, он принимает слово в его начальной форме и возвращает список его антонимов (если слова в словаре не нашлось, вернется `[]`).
 
 ```python3
->>> import antonyms
->>> antonyms.get_antonyms('свет')
+>>> from explanations.sources import AntonymSource
+>>> AntonymSource.get_antonyms('свет')
 ['тьма', 'мрак', 'темнота', 'тень']
->>> antonyms.get_antonyms('бумага')
+>>> AntonymSource.get_antonyms('бумага')
 []
 ```
