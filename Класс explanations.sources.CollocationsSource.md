@@ -6,7 +6,7 @@
 
 Пример использования:
 
-```
+```python3
         >>> CollocationsSource.explain('учёт')
         ['миграционный *пропуск*']
         >>> CollocationsSource.explain('язык')
