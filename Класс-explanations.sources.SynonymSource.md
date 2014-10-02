@@ -5,11 +5,11 @@
 Класс реализует интерфейс `ExplanationSource`. Ключом объяснения является само слово.
 
 ```python3
->>> from explanations.sources import SynonymSource
->>> SynonymSource.explain('богомолье')
-[синоним к словам богослужение, священнодействие]
->>> SynonymSource.explain('адский')
-[]
+        >>> from explanations.sources import SynonymSource
+        >>> list(map(str, SynonymSource.explain('богомолье')))
+        ['синоним к словам богослужение, священнодействие']
+        >>> list(map(str, SynonymSource.explain('адский')))
+        []
 ```
 
 `get_synonyms(word)` принимает слово, стоящее в начальной форме, и возвращает `list` его синонимов или пустой список, если таковых не нашлось
