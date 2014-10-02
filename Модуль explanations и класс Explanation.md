@@ -17,7 +17,7 @@
     Explanation(source="CollocationsSource", key=(25, 1))
 ```
 
-... и JSON-сериализация и десериализация. Для кодирования в JSON у `Explanation` есть метод `Explanation.json_serializable(self)` и класс `Explanation.JsonEncoder`. Для использования при декодировании есть статический метод `Explanation.json_decode_hook(dct)`:
+... и JSON-сериализация и десериализация. Для кодирования в JSON у `Explanation` есть метод `Explanation.json_serializable(self)` и класс `Explanation.JsonEncoder`. Для использования при декодировании есть статический метод `Explanation.json_decode_hook(dct)`. Обратите внимание, что JSON-представление не включает в себя текст объяснения!
 ```python3
     >>> import json
     >>> e = sources_registry.source_for_name('SynonymSource').explain('пробст')[0]
