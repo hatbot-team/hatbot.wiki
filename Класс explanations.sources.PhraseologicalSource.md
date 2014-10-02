@@ -7,9 +7,9 @@
 Пример использования:
 
 ```python3
->>> from explanations.sources import PhraseologicalSource
->>> PhraseologicalSource.explain('голод')
-[ *пропуск* не тетка]
->>> PhraseologicalSource.explain('полка')
-[Класть зубы на *пропуск* , Положить зубы на *пропуск* ]
+        >>> from explanations.sources import PhraseologicalSource
+        >>> list(map(str, PhraseologicalSource.explain('голод')))
+        ['*пропуск* не тетка']
+        >>> list(map(str, PhraseologicalSource.explain('полка')))
+        ['класть зубы на *пропуск*', 'положить зубы на *пропуск*']
 ```
