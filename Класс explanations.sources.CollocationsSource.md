@@ -7,8 +7,9 @@
 Пример использования:
 
 ```python3
-        >>> CollocationsSource.explain('учёт')
+        >>> from explanations.sources import CollocationsSource
+        >>> list(map(str, CollocationsSource.explain('учёт')))
         ['миграционный *пропуск*']
-        >>> CollocationsSource.explain('язык')
+        >>> list(map(str, CollocationsSource.explain('язык')))
         ['русский *пропуск*']
 ```
