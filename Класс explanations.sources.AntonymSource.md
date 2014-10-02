@@ -5,13 +5,13 @@
 Класс реализует интерфейс `ExplanationSource`. Ключом объяснения является просто номер строки в словаре антонимов.
 
 ```python3
->>> from explanations.sources import AntonymSource
->>> AntonymSource.explain('свет')
-[антоним к словам тьма, мрак, темнота, тень]
->>> AntonymSource.explain('альтруист')
-[антоним к слову эгоист]
->>> AntonymSource.explain('диван')
-[]
+        >>> from explanations.sources import AntonymSource
+        >>> list(map(str, AntonymSource.explain('свет')))
+        ['антоним к словам тьма, мрак, темнота, тень']
+        >>> list(map(str, AntonymSource.explain('альтруист')))
+        ['антоним к слову эгоист']
+        >>> list(map(str, AntonymSource.explain('диван')))
+        []
 ```
 
 Для возможных нужд, напрямую не связанных с объяснениями, реализован метод `get_antonyms(word)`, он принимает слово в его начальной форме и возвращает список его антонимов (если слова в словаре не нашлось, вернется `[]`).
