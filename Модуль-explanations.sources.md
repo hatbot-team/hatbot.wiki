@@ -1,6 +1,6 @@
 Модуль [explanations](https://github.com/Skird/hatbot/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-explanations-%D0%B8-%D0%BA%D0%BB%D0%B0%D1%81%D1%81-Explanation)`.sources` содержит базовые классы, описывающие источники объяснений, и их реализации.
 
-Доступные на текущий момент источники:
+Доступные (добавленные в [реестр](https://github.com/Skird/hatbot/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-explanations.sources_registry)) на текущий момент источники:
 
 * Источник коллокаций [CollocationsSource](https://github.com/Skird/hatbot/wiki/%D0%9A%D0%BB%D0%B0%D1%81%D1%81-explanations.sources.CollocationsSource)
 * Источник фразеологизмов [PhraseologicalSource](https://github.com/Skird/hatbot/wiki/%D0%9A%D0%BB%D0%B0%D1%81%D1%81-explanations.sources.PhraseologicalSource)
