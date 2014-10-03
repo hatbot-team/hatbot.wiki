@@ -17,7 +17,7 @@
     Explanation(source="CollocationsSource", key=(25, 1))
 ```
 
-... и JSON-сериализация и десериализация. Для кодирования в JSON у `Explanation` есть метод `Explanation.json_serializable(self)` и класс `Explanation.JsonEncoder`. Для использования при декодировании есть статический метод `Explanation.json_decode_hook(dct)`. Обратите внимание, что JSON-представление не включает в себя текст объяснения!
+... и JSON-сериализация и десериализация. Для кодирования в JSON у `Explanation` есть метод `Explanation.json_serializable(self)` и класс `Explanation.JsonEncoder`. Для использования при декодировании есть статический метод `Explanation.decode_json(dct)`. Обратите внимание, что JSON-представление не включает в себя текст объяснения!
 ```python3
     >>> import json
     >>> e = sources_registry.source_for_name('SynonymSource').explain('пробст')[0]
@@ -28,7 +28,7 @@
        "key": "\u043f\u0440\u043e\u0431\u0441\u0442",
        "source": "SynonymSource"
     }
-    >>> json.loads(e_dumped, object_hook=Explanation.json_decode_hook)
+    >>> json.loads(e_dumped, object_hook=Explanation.decode_json)
     Explanation(source="SynonymSource", key=пробст)
     >>> e2 = sources_registry.source_for_name('PhraseologicalSource').explain('час')[0]
     >>> json.dumps([e, e2], sort_keys=True)
@@ -52,7 +52,7 @@
       "source": "PhraseologicalSource"
      }
     ]
-    >>> print(json.loads(pair_dumped, object_hook=Explanation.json_decode_hook))
+    >>> print(json.loads(pair_dumped, object_hook=Explanation.decode_json))
     [Explanation(source="SynonymSource", key=пробст), 
 Explanation(source="PhraseologicalSource", key=[40, 1])]
 ```
