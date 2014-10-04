@@ -17,7 +17,7 @@
     Explanation(source="CollocationsSource", key=(25, 1))
 ```
 
-... и JSON-сериализация и десериализация. Для кодирования в JSON у `Explanation` есть метод `Explanation.json_serializable(self)` и класс `Explanation.JsonEncoder`. Для использования при декодировании есть статический метод `Explanation.decode_json(dct)`. Обратите внимание, что JSON-представление не включает в себя текст объяснения!
+... и JSON-сериализация и десериализация. Для кодирования в JSON можно и нужно использовать модуль [utils.json_hooks](https://github.com/Skird/hatbot/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-utils.json_hooks). Обратите внимание, что JSON-представление не включает в себя текст объяснения!
 ```python3
     >>> from utils import json_hooks as json
     >>> e = sources_registry.source_for_name('SynonymSource').explain('пробст')[0]
