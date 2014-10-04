@@ -1,0 +1,41 @@
+Сервер должен быть доступен по постоянному адресу ~~ул. Первомайская, д. 32, корп. 2, комната 405~~ `93.175.2.4:1752`.
+
+GET-запрос к [/random_word](http://93.175.2.4:1752/random_word) получает случайное слово.
+
+GET-запрос к [/explain_plain?word=some](http://93.175.2.4:1752/explain_plain?word=some) возвращает объяснение к слову some.
+
+GET-запрос к [/explain?word=some](http://93.175.2.4:1752/explain?word=some) возвращает JSON-объект (попросту словарь), смотри формат в [исходнике](https://github.com/Skird/hatbot/blob/master/server/ExplanationServer.py) или в примере.
+
+POST-запрос к `/statistics/update` отправляет один отчёт о попытке объяснения, смотри пример.
+
+```python3
+>>> import requests
+>>> import json
+>>> host = 'http://93.175.2.4:1752'
+>>> host = 'http://127.0.0.1:8080'
+>>> r = requests.get(host + '/random_word')
+>>> r
+<Response [200]>
+>>> r.text
+'альфа'
+>>> word = r.text
+>>> report = dict()
+>>> report['result'] = 'SUCCESS'
+>>> r = requests.get(host + '/explain?word={}'.format(word))
+>>> r
+<Response [200]>
+>>> d = json.loads(r.text)
+>>> d
+{'id': {'py/Explanation': {'source': 'PhraseologicalSource', 'key': {'py/tuple': [7, 0]}}}, 'text': '*пропуск* и омега'}
+>>> report = dict()
+>>> report['result'] = 'SUCCESS'
+>>> report['id'] = d['id']
+>>> r = requests.post(host + '/statistics/update', data=json.dumps(report))
+>>> r
+<Response [415]>
+>>> r = requests.post(host + '/statistics/update', data=json.dumps(report), headers={'Content-Type': 'application/json'})
+>>> r
+<Response [200]>
+```
+
+Здесь специально использован стандартный модуль `json`, чтобы продемонстрировать, на что будет похож результат, скажем, на Java.
