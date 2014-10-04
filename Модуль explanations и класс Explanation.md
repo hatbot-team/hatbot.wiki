@@ -19,42 +19,43 @@
 
 ... и JSON-сериализация и десериализация. Для кодирования в JSON у `Explanation` есть метод `Explanation.json_serializable(self)` и класс `Explanation.JsonEncoder`. Для использования при декодировании есть статический метод `Explanation.decode_json(dct)`. Обратите внимание, что JSON-представление не включает в себя текст объяснения!
 ```python3
-    >>> import json
+    >>> from utils import json_hooks as json
     >>> e = sources_registry.source_for_name('SynonymSource').explain('пробст')[0]
-    >>> e_dumped = json.dumps(e.json_serializable(), sort_keys=True, indent='\t')
+    >>> e_dumped = json.dumps(e, sort_keys=True, indent='  ')
     >>> print(e_dumped)
     {
-       "__type__": "Explanation",
-       "key": "\u043f\u0440\u043e\u0431\u0441\u0442",
-       "source": "SynonymSource"
+      "py/Explanation": {
+        "key": "\u043f\u0440\u043e\u0431\u0441\u0442",
+        "source": "SynonymSource"
+      }
     }
-    >>> json.loads(e_dumped, object_hook=Explanation.decode_json)
+    >>> json.loads(e_dumped)
     Explanation(source="SynonymSource", key=пробст)
     >>> e2 = sources_registry.source_for_name('PhraseologicalSource').explain('час')[0]
-    >>> json.dumps([e, e2], sort_keys=True)
-    Traceback (most recent call last):
-    ...
-    TypeError: Explanation(source="SynonymSource", key=пробст) is not JSON serializable
-    >>> pair_dumped = json.dumps([e, e2], cls=Explanation.JsonEncoder, sort_keys=True, indent='\t')
+    >>> pair_dumped = json.dumps([e, e2], sort_keys=True, indent='  ')
     >>> print(pair_dumped)
     [
-     {
-      "__type__": "Explanation",
-      "key": "\u043f\u0440\u043e\u0431\u0441\u0442",
-      "source": "SynonymSource"
-     },
-     {
-      "__type__": "Explanation",
-      "key": [
-       40,
-       1
-      ],
-      "source": "PhraseologicalSource"
-     }
+      {
+        "py/Explanation": {
+          "key": "\u043f\u0440\u043e\u0431\u0441\u0442",
+          "source": "SynonymSource"
+        }
+      },
+      {
+        "py/Explanation": {
+          "key": {
+            "py/tuple": [
+              40,
+              1
+            ]
+          },
+          "source": "PhraseologicalSource"
+        }
+      }
     ]
-    >>> print(json.loads(pair_dumped, object_hook=Explanation.decode_json))
-    [Explanation(source="SynonymSource", key=пробст), 
-Explanation(source="PhraseologicalSource", key=[40, 1])]
+    >>> print(json.loads(pair_dumped))
+    [Explanation(source="SynonymSource", key=пробст), \
+Explanation(source="PhraseologicalSource", key=(40, 1))]
 ```
 
 Кроме прочего, экземпляры можно хешировать и сравнивать на равенство (при условии, что это можно делать с ключом `key`, который получается от источника), а значит, и использовать в качестве ключа в словаре, что удобно.
