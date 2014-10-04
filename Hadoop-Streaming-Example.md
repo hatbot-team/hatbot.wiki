@@ -9,10 +9,11 @@ Hadoop streaming - файл на java. Он занимается перенап�
 Для использования нужно написать 2 файла, работающие с stdin и stdout
 map: получает строчки исходного файла, на выходе выдает строчки вида key\tvalue\n. (ключ tab значение)
 reduce: получает строчки вида key\tvalue\n (ключ tab значение), выдает строчки такого же формата.
-``фывфывфыв``
+
 Пример на питоне водсчета количества различных слов в тексте.
 map.py:
-`#!/bin/python3
+
+``#!/bin/python3
 
 import sys
 for x in sys.stdin.readlines():
@@ -22,7 +23,7 @@ for x in sys.stdin.readlines():
             if str.isalpha(c):
                 q = q + c
         if q != '':
-            print(str.lower(q) + '\t' + str(1))`
+            print(str.lower(q) + '\t' + str(1))``
 
 reduce.py:
 `#!/bin/python3
