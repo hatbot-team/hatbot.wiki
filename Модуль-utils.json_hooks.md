@@ -16,7 +16,7 @@
 ```
 
 ### Поддерживаемые классы:
-- всё, что есть в обычном JSON: list, int, str, None, dict(str->*)
+- всё, что есть в обычном JSON: list, int, float, str, None, dict(str->*)
 - произвольный dict
 - tuple
 - namedtuple
