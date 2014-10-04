@@ -21,12 +21,14 @@ POST-запрос к `/statistics/update` отправляет один отчё
 >>> r = requests.get(host + '/explain?word={}'.format(word))
 >>> r
 <Response [200]>
->>> d = json.loads(r.text)
->>> d
+>>> e = json.loads(r.text)
+>>> e
 {'id': {'py/Explanation': {'source': 'PhraseologicalSource', 'key': {'py/tuple': [7, 0]}}}, 'text': '*пропуск* и омега'}
+>>> e['text']
+'*пропуск* и омега'
 >>> report = dict()
 >>> report['result'] = 'SUCCESS'
->>> report['id'] = d['id']
+>>> report['id'] = e['id']
 >>> r = requests.post(host + '/statistics/update', data=json.dumps(report))
 >>> r
 <Response [415]> # так задумано
