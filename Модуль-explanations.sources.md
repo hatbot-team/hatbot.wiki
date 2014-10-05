@@ -13,20 +13,22 @@
 
 Базовый класс для всех источников объяснений. Чтобы создать новый источник, нужно отнаследоваться от этого класса, переопределить методы класса `explainable_words`, `keys_for` и `represent_explanation`.  Чтобы источник использовался экспланатором, его экземпляр нужно зарегистрировать вызовом [sources_registry.register_source()](https://github.com/Skird/hatbot/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-explanations.sources_registry).
 
-`ExplanationSource.explain(cls, word)` возвращает список правильно инициализированных объектов типа [Explanation](https://github.com/Skird/hatbot/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-explanations-%D0%B8-%D0%BA%D0%BB%D0%B0%D1%81%D1%81-Explanation).
+`ExplanationSource.__init__(self, name)` инициализирует источник с именем `name`.
 
-`ExplanationSource.explainable_words(cls, word)` должен возвращать `iterable` слов, к которым этот источник имеет объяснения. Не будучи переопределённым, этот метод бросает `NotImplementedError`.
+`ExplanationSource.explain(self, word)` возвращает список правильно инициализированных объектов типа [Explanation](https://github.com/Skird/hatbot/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-explanations-%D0%B8-%D0%BA%D0%BB%D0%B0%D1%81%D1%81-Explanation).
 
-`ExplanationSource.keys_for(cls, word)` должен возвращать список объектов-ключей, по каждому из которых можно восстановить текст некоторого объяснения. Не будучи переопределённым, этот метод бросает `NotImplementedError`.
+`ExplanationSource.explainable_words(self, word)` должен возвращать `iterable` слов, к которым этот источник имеет объяснения. Не будучи переопределённым, этот метод бросает `NotImplementedError`.
 
-`ExplanationSource.represent_explanation(cls, key)` должен по объекту из списка, который когда-то (возможно, не в этот запуск программы) вернула функция `keys_for`, вернуть строку, которая и будет объяснением, предназначенным пользователю.
+`ExplanationSource.keys_for(self, word)` должен возвращать список объектов-ключей, по каждому из которых можно восстановить текст некоторого объяснения. Не будучи переопределённым, этот метод бросает `NotImplementedError`.
+
+`ExplanationSource.represent_explanation(self, key)` должен по объекту из списка, который когда-то (возможно, не в этот запуск программы) вернула функция `keys_for`, вернуть строку, которая и будет объяснением, предназначенным пользователю.
 
 #### `class GapExplanationSource(ExplanationSource)`
 
 Предназначен для источников объяснений вида 'spam \*пропуск\* eggs'. Переопределяет метод `ExplanationSource.represent_explanation` как 
 
 ```python3
-def represent_explanation(cls, key):
+def represent_explanation(self, key):
     return cls.gap_prefix(key) + cls.gap_placeholder() + cls.gap_suffix(key)
 ```
 
