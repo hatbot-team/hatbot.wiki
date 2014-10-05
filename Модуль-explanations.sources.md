@@ -7,13 +7,11 @@
 * Источник антонимов [AntonymSource](https://github.com/Skird/hatbot/wiki/%D0%9A%D0%BB%D0%B0%D1%81%D1%81-explanations.sources.AntonymSource)
 * Источник синонимов [SynonymSource](https://github.com/Skird/hatbot/wiki/%D0%9A%D0%BB%D0%B0%D1%81%D1%81-explanations.sources.SynonymSource)
 
-## Интерфейс источника объяснений
+### Интерфейс источника объяснений
 
-На текущий момент все методы в интерфейсе источников -- методы класса.
+#### `class ExplanationSource`
 
-### `class ExplanationSource`
-
-Базовый класс для всех источников объяснений. Чтобы создать новый источник, нужно отнаследоваться от этого класса и переопределить методы класса `explainable_words`, `keys_for` и `represent_explanation`.
+Базовый класс для всех источников объяснений. Чтобы создать новый источник, нужно отнаследоваться от этого класса, переопределить методы класса `explainable_words`, `keys_for` и `represent_explanation`.  Чтобы источник использовался экспланатором, его экземпляр нужно зарегистрировать вызовом [sources_registry.register_source()](https://github.com/Skird/hatbot/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-explanations.sources_registry).
 
 `ExplanationSource.explain(cls, word)` возвращает список правильно инициализированных объектов типа [Explanation](https://github.com/Skird/hatbot/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-explanations-%D0%B8-%D0%BA%D0%BB%D0%B0%D1%81%D1%81-Explanation).
 
@@ -23,12 +21,13 @@
 
 `ExplanationSource.represent_explanation(cls, key)` должен по объекту из списка, который когда-то (возможно, не в этот запуск программы) вернула функция `keys_for`, вернуть строку, которая и будет объяснением, предназначенным пользователю.
 
-### `class GapExplanationSource(ExplanationSource)`
+#### `class GapExplanationSource(ExplanationSource)`
 
 Предназначен для источников объяснений вида 'spam \*пропуск\* eggs'. Переопределяет метод `ExplanationSource.represent_explanation` как 
 
-    @classmethod
-    def represent_explanation(cls, key):
-        return cls.gap_prefix(key) + cls.gap_placeholder() + cls.gap_suffix(key)
+```python3
+def represent_explanation(cls, key):
+    return cls.gap_prefix(key) + cls.gap_placeholder() + cls.gap_suffix(key)
+```
 
-Таким образом, для использования надо перегрузить методы класса `gap_prefix()` и `gap_suffix()`. `gap_placeholder()` по умолчанию возвращает ' \*пропуск\* ', и это, видимо, та функция, через которую предполагается возможность настраивать этот самый placeholder. Поэтому переопределять её в наследниках скорее не рекомендуется.
+Таким образом, для использования надо перегрузить методы `gap_prefix()` и `gap_suffix()`. `gap_placeholder()` по умолчанию возвращает ' \*пропуск\* ', и это, видимо, та функция, через которую предполагается возможность настраивать этот самый placeholder. Поэтому переопределять её в наследниках скорее не рекомендуется.
