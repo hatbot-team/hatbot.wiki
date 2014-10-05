@@ -2,4 +2,4 @@
 
 `explanations.sources_registry.register_source(source, name)` добавляет источник `source` и некоторое его кодовое имя `name` (например, `CollocationsSource`) в служебные словари. В случае коллизии бросает `KeyError`.
 
-Для получения информации можно использовать методы `name_for_source(source)`, `source_for_name(name)`, `sources_registered()` и `names_registered()`.
+Для получения информации можно использовать методы `source_for_name(name)`, `sources_registered()` и `names_registered()`.
