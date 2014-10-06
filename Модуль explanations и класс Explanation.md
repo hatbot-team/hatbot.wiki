@@ -9,7 +9,7 @@
 ```python3
     >>> from explanations import Explanation
     >>> e = sources_registry.source_for_name('CollocationsSource').explain('суд')[0]
-    >>> e.text
+    >>> e.text()
     'конституционный *пропуск*'
     >>> str(e)
     'конституционный *пропуск*'
