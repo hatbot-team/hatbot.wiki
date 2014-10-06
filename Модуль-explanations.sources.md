@@ -11,7 +11,7 @@
 
 #### `class ExplanationSource`
 
-Базовый класс для всех источников объяснений. Чтобы создать новый источник, нужно отнаследоваться от этого класса, переопределить методы класса `explainable_words`, `keys_for` и `represent_explanation`.  Чтобы источник использовался экспланатором, его экземпляр нужно зарегистрировать вызовом [sources_registry.register_source()](https://github.com/Skird/hatbot/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-explanations.sources_registry).
+Базовый класс для всех источников объяснений. Чтобы создать новый источник, нужно отнаследоваться от этого класса, переопределить методы класса `explainable_words`, `keys_for_word`, `word_for_key` и `text_for_key`.  Чтобы источник использовался экспланатором, его экземпляр нужно зарегистрировать вызовом [sources_registry.register_source()](https://github.com/Skird/hatbot/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-explanations.sources_registry).
 
 `ExplanationSource.__init__(self, name)` инициализирует источник с именем `name`.
 
