@@ -6,7 +6,7 @@ GET-запрос к [/explain_plain?word=some](http://93.175.2.4:1752/explain_pl
 
 GET-запрос к [/explain?word=some](http://93.175.2.4:1752/explain?word=some) возвращает JSON-объект (попросту словарь), смотри формат в [исходнике](https://github.com/Skird/hatbot/blob/master/server/ExplanationServer.py) или в примере.
 
-POST-запрос к `/statistics/update` отправляет один отчёт о попытке объяснения, смотри пример.
+POST-запрос к `/statistics/update` отправляет один отчёт о попытке объяснения, смотри пример. В случае ошибки в данных запроса вернёт 400 с телом, кратко описывающим проблему.
 
 ```python3
 >>> import requests
