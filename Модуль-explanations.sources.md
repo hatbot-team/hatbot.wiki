@@ -33,7 +33,7 @@
 
 ```python3
 def text_for_key(self, key):
-    return cls.gap_prefix(key) + cls.gap_placeholder() + cls.gap_suffix(key)
+    return cls.before_gap(key) + cls.gap_placeholder() + cls.after_gap(key)
 ```
 
 Таким образом, для использования надо перегрузить методы `before_gap()` и `after_gap()`. `gap_placeholder()` по умолчанию возвращает ' \*пропуск\* ', и это, видимо, та функция, через которую предполагается возможность настраивать этот самый placeholder. Поэтому переопределять её в наследниках скорее не рекомендуется.
