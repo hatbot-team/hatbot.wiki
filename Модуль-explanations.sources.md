@@ -11,7 +11,7 @@
 
 #### `class ExplanationSource`
 
-Базовый класс для всех источников объяснений. Чтобы создать новый источник, нужно отнаследоваться от этого класса, переопределить методы класса `explainable_words`, `keys_for_word`, `word_for_key` и `text_for_key`.  Чтобы источник использовался экспланатором, его экземпляр нужно зарегистрировать вызовом [sources_registry.register_source()](https://github.com/Skird/hatbot/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-explanations.sources_registry).
+Базовый класс для всех источников объяснений. Чтобы создать новый источник, нужно отнаследоваться от этого класса и переопределить методы класса `explainable_words`, `keys_for_word`, `word_for_key`, `text_for_key` и, возможно, `produces_key`.  Чтобы источник использовался экспланатором, его экземпляр нужно зарегистрировать вызовом [sources_registry.register_source()](https://github.com/Skird/hatbot/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-explanations.sources_registry).
 
 `ExplanationSource.__init__(self, name)` инициализирует источник с именем `name`.
 
@@ -19,17 +19,21 @@
 
 `ExplanationSource.explainable_words(self, word)` должен возвращать `iterable` слов, к которым этот источник имеет объяснения. Не будучи переопределённым, этот метод бросает `NotImplementedError`.
 
-`ExplanationSource.keys_for(self, word)` должен возвращать список объектов-ключей, по каждому из которых можно восстановить текст некоторого объяснения. Не будучи переопределённым, этот метод бросает `NotImplementedError`.
+`ExplanationSource.keys_for_word(self, word)` должен возвращать список объектов-ключей, по каждому из которых можно восстановить текст некоторого объяснения. Не будучи переопределённым, этот метод бросает `NotImplementedError`.
 
-`ExplanationSource.represent_explanation(self, key)` должен по объекту из списка, который когда-то (возможно, не в этот запуск программы) вернула функция `keys_for`, вернуть строку, которая и будет объяснением, предназначенным пользователю.
+`ExplanationSource.text_for_key(self, key)` должен по ключу из списка, который когда-то (возможно, не в этот запуск программы) вернула функция `keys_for_word`, вернуть строку, которая и будет объяснением, предназначенным пользователю. Не будучи переопределённым, этот метод бросает `NotImplementedError`.
+
+`ExplanationSource.word_for_key(self, key)` должен по ключу из списка, который когда-то (возможно, не в этот запуск программы) вернула функция `keys_for_word`, вернуть слово, которое объясняется с этим ключом. Не будучи переопределённым, этот метод бросает `NotImplementedError`.
+
+`ExplanationSource.produces_key(self, key)` возвращает, может ли функция `keys_for_word()` вернуть данный ключ. Не будучи переопределённым, этот метод проверяет, что `text_for_key()` не бросает exception.
 
 #### `class GapExplanationSource(ExplanationSource)`
 
-Предназначен для источников объяснений вида 'spam \*пропуск\* eggs'. Переопределяет метод `ExplanationSource.represent_explanation` как 
+Предназначен для источников объяснений вида 'spam \*пропуск\* eggs'. Переопределяет метод `ExplanationSource.text_for_key` как 
 
 ```python3
-def represent_explanation(self, key):
+def text_for_key(self, key):
     return cls.gap_prefix(key) + cls.gap_placeholder() + cls.gap_suffix(key)
 ```
 
-Таким образом, для использования надо перегрузить методы `gap_prefix()` и `gap_suffix()`. `gap_placeholder()` по умолчанию возвращает ' \*пропуск\* ', и это, видимо, та функция, через которую предполагается возможность настраивать этот самый placeholder. Поэтому переопределять её в наследниках скорее не рекомендуется.
+Таким образом, для использования надо перегрузить методы `before_gap()` и `after_gap()`. `gap_placeholder()` по умолчанию возвращает ' \*пропуск\* ', и это, видимо, та функция, через которую предполагается возможность настраивать этот самый placeholder. Поэтому переопределять её в наследниках скорее не рекомендуется.
