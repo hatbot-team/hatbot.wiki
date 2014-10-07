@@ -7,37 +7,36 @@
 Основные возможности при работе с `Explanation` &mdash; это получение текста объяснения...
 
 ```python3
-    >>> from explanations import Explanation
-    >>> e = sources_registry.source_for_name('CollocationsSource').explain('суд')[0]
+    >>> e = source_for_name('CollocationsSource').explain('суд')[0]
     >>> e.text()
     'конституционный *пропуск*'
     >>> str(e)
     'конституционный *пропуск*'
     >>> e
-    Explanation(source="CollocationsSource", key=(25, 1))
+    Explanation(source="CollocationsSource", key=(29, 1))
 ```
 
 ... и JSON-сериализация и десериализация. Для кодирования в JSON можно и нужно использовать модуль [utils.json_hooks](https://github.com/Skird/hatbot/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-utils.json_hooks). Обратите внимание, что JSON-представление не включает в себя текст объяснения!
 ```python3
     >>> from utils import json_hooks as json
-    >>> e = sources_registry.source_for_name('SynonymSource').explain('пробст')[0]
+    >>> e = source_for_name('SynonymSource').explain('пробст')[0]
     >>> e_dumped = json.dumps(e, sort_keys=True, indent='  ')
     >>> print(e_dumped)
     {
       "py/Explanation": {
-        "key": "\u043f\u0440\u043e\u0431\u0441\u0442",
+        "key": 9731,
         "source": "SynonymSource"
       }
     }
     >>> json.loads(e_dumped)
-    Explanation(source="SynonymSource", key=пробст)
-    >>> e2 = sources_registry.source_for_name('PhraseologicalSource').explain('час')[0]
+    Explanation(source="SynonymSource", key=9731)
+    >>> e2 = source_for_name('PhraseologicalSource').explain('час')[0]
     >>> pair_dumped = json.dumps([e, e2], sort_keys=True, indent='  ')
     >>> print(pair_dumped)
     [
       {
         "py/Explanation": {
-          "key": "\u043f\u0440\u043e\u0431\u0441\u0442",
+          "key": 9731,
           "source": "SynonymSource"
         }
       },
@@ -54,8 +53,7 @@
       }
     ]
     >>> print(json.loads(pair_dumped))
-    [Explanation(source="SynonymSource", key=пробст), \
-Explanation(source="PhraseologicalSource", key=(40, 1))]
+    [Explanation(source="SynonymSource", key=9731), Explanation(source="PhraseologicalSource", key=(40, 1))]
 ```
 
 Кроме прочего, экземпляры можно хешировать и сравнивать на равенство (при условии, что это можно делать с ключом `key`, который получается от источника), а значит, и использовать в качестве ключа в словаре, что удобно.
