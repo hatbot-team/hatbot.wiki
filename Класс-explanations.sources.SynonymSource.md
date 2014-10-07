@@ -2,7 +2,7 @@
 
 Для работы модуля необходимо наличие файла [synonyms.txt](https://yadi.sk/i/-AGkFkfRbTj8c) в директории `explanations/sources/synonyms`. 
 
-Класс реализует интерфейс `ExplanationSource`. Ключом объяснения является само слово.
+Класс реализует интерфейс `ExplanationSource`. Ключом объяснения является номер слова в словаре.
 
 ```python3
         >>> from explanations.sources import SynonymSource
