@@ -5,21 +5,9 @@
 Класс реализует интерфейс `ExplanationSource`. Ключом объяснения является номер слова в словаре.
 
 ```python3
-        >>> from explanations.sources import SynonymSource
-        >>> list(map(str, SynonymSource.explain('богомолье')))
+        >>> s = sources_registry.source_for_name('SynonymSource')
+        >>> list(map(str, s.explain('богомолье')))
         ['синоним к словам богослужение, священнодействие']
-        >>> list(map(str, SynonymSource.explain('адский')))
+        >>> list(map(str, s.explain('адский')))
         []
-```
-
-`get_synonyms(word)` принимает слово, стоящее в начальной форме, и возвращает `list` его синонимов или пустой список, если таковых не нашлось
-
-```python3
->>> from explanations.sources import SynonymSource
->>> SynonymSource.get_synonyms('богомолье')
-['богослужение', 'священнодействие']
->>> SynonymSource.get_synonyms('адский')
-['невыносимый', 'каторжный', 'дьявольский', 'сатанинский', 'анафемский', 'инфернальный']
->>> SynonymSource.get_synonyms('рыба')
-[]
 ```
