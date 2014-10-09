@@ -27,6 +27,8 @@
 
 `ExplanationSource.produces_key(self, key)` возвращает, может ли функция `keys_for_word()` вернуть данный ключ. Не будучи переопределённым, этот метод проверяет, что `text_for_key()` не бросает exception.
 
+`ExplanationSource.rate_for_key(self, key)` возвращает рейтинг объяснения с ключом key, в виде объекта класса `ExplanationRate`. Не будучи переопределённым, возвращает дефолтное значение рейтинга: ExplanationRate()
+
 #### `class GapExplanationSource(ExplanationSource)`
 
 Предназначен для источников объяснений вида 'spam \*пропуск\* eggs'. Переопределяет метод `ExplanationSource.text_for_key` как 
