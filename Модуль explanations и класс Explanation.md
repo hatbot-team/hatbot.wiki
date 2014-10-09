@@ -1,6 +1,6 @@
 Модуль `explanations` содержит класс `Explanation`, идентифицирующий объяснение, и подмодуль [sources](https://github.com/Skird/hatbot/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-explanations.sources), содержащий источники объяснений.
 
-Также имеется класс [ExplanationRate](https://github.com/Skird/hatbot/wiki/%D0%9A%D0%BB%D0%B0%D1%81%D1%81-ExplanationRate), отвечающий за рейтинг конкретного объяснения.
+Также имеется класс [`ExplanationRate`](https://github.com/Skird/hatbot/wiki/%D0%9A%D0%BB%D0%B0%D1%81%D1%81-ExplanationRate), отвечающий за рейтинг конкретного объяснения.
 
 Экземпляры класса `Explanation` содержат имя источника объяснения `source_name` и ключ `key`, позволяющий восстановить текст объяснения. Текст получается вызовом встроенной функции `str`, поэтому экземпляр класса можно, например, выводить функцией `print`, как есть.
 
