@@ -23,7 +23,8 @@ POST-запрос к `/statistics/update` отправляет один отчё
 <Response [200]>
 >>> e = json.loads(r.text)
 >>> e
-{'id': {'py/Explanation': {'source': 'PhraseologicalSource', 'key': {'py/tuple': [7, 0]}}}, 'text': '*пропуск* и омега'}
+{'id': {'py/Explanation': {'source': 'PhraseologicalSource',
+'key': {'py/tuple': [7, 0]}}}, 'text': '*пропуск* и омега'}
 >>> e['text']
 '*пропуск* и омега'
 >>> report = dict()
