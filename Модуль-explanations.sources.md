@@ -27,7 +27,7 @@
 
 `ExplanationSource.produces_key(self, key)` возвращает, может ли функция `keys_for_word()` вернуть данный ключ. Не будучи переопределённым, этот метод проверяет, что `text_for_key()` не бросает exception.
 
-`ExplanationSource.rate_for_key(self, key)` возвращает рейтинг объяснения с ключом key, в виде объекта класса `ExplanationRate`. Не будучи переопределённым, возвращает дефолтное значение рейтинга: ExplanationRate()
+`ExplanationSource.rate_for_key(self, key)` возвращает рейтинг объяснения с ключом key, в виде объекта класса [`ExplanationRate`](https://github.com/Skird/hatbot/wiki/%D0%9A%D0%BB%D0%B0%D1%81%D1%81-ExplanationRate). Не будучи переопределённым, возвращает дефолтное значение рейтинга: `ExplanationRate()`
 
 #### `class GapExplanationSource(ExplanationSource)`
 
