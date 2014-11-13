@@ -1,17 +1,17 @@
-Сервер должен быть доступен по постоянному адресу ~~ул. Первомайская, д. 32, корп. 2, комната 405~~ `93.175.2.4:1752`.
+Сервер должен быть доступен по постоянному адресу ~~ул. Первомайская, д. 32, корп. 2, комната 405~~ `hatbot.me`.
 
-GET-запрос к [/random_word](http://93.175.2.4:1752/random_word) получает случайное слово.
+GET-запрос к [/random_word](http://hatbot.me/random_word) получает случайное слово.
 
-GET-запрос к [/explain_plain?word=some](http://93.175.2.4:1752/explain_plain?word=some) возвращает объяснение к слову some.
+GET-запрос к [/explain_plain?word=some](http://hatbot.me/explain_plain?word=some) возвращает объяснение к слову some.
 
-GET-запрос к [/explain?word=some](http://93.175.2.4:1752/explain?word=some) возвращает [JSON-объект](http://json.org) (попросту словарь), смотри формат в [исходнике](https://github.com/Skird/hatbot/blob/master/server/ExplanationServer.py) или в примере.
+GET-запрос к [/explain?word=some](http://hatbot.me/explain?word=some) возвращает [JSON-объект](http://json.org) (попросту словарь), смотри формат в [исходнике](https://github.com/Skird/hatbot/blob/master/server/ExplanationServer.py) или в примере.
 
 POST-запрос к `/statistics/update` отправляет один отчёт о попытке объяснения, смотри пример. В случае ошибки в данных тела запроса вернёт 400 с телом, кратко описывающим проблему.
 
 ```python3
 >>> import requests
 >>> import json
->>> host = 'http://93.175.2.4:1752' # или 'http://127.0.0.1:8080', если сервер локальный
+>>> host = 'http://hatbot.me' # или 'http://127.0.0.1:8080', если сервер локальный
 >>> r = requests.get(host + '/random_word')
 >>> r
 <Response [200]>
