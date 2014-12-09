@@ -23,10 +23,11 @@
 >>> r
 <Response [200]>
 >>> j = json.loads(r.text)
->>> j
+>>> j  # обещается соответствие explanation_schema
 {'word': 'рыба', 'id': 'SG8JAsNFZ_wt-zdye1NMDadXVU65wHg72ytW9g==', 'text': 'Животное, дышащее жабрами', 'asset': 'Crosswords'}
->>> report = {'expl_id': j['id'], 'verdict': 'EXACT', 'client_app': 'test'}
+>>> # составляем отчет по score_feedback_schema
+>>> report = {'expl_id': j['id'], 'verdict': 'EXACT', 'client_app': 'test'}  
 >>> r = requests.post(host + '/api/score', data=json.dumps(report), headers={'Content-Type': 'application/json'})
 >>> r
-<Response [200]>
+<Response [200]>  # готово, мы великолепны
 ```
