@@ -1,41 +1,32 @@
 Сервер должен быть доступен по постоянному адресу ~~ул. Первомайская, д. 32, корп. 2, комната 405~~ `hatbot.me`.
 
-GET-запрос к [/random_word](http://hatbot.me/random_word) получает случайное слово.
+*Во всех запросах, отправляющих JSON (фактически все POST) необходим header `Content-Type: application/json`*.
 
-GET-запрос к [/explain_plain?word=some](http://hatbot.me/explain_plain?word=some) возвращает объяснение к слову some.
-
-GET-запрос к [/explain?word=some](http://hatbot.me/explain?word=some) возвращает [JSON-объект](http://json.org) (попросту словарь), смотри формат в [исходнике](https://github.com/Skird/hatbot/blob/master/server/ExplanationServer.py) или в примере.
-
-POST-запрос к `/statistics/update` отправляет один отчёт о попытке объяснения, смотри пример. В случае ошибки в данных тела запроса вернёт 400 с телом, кратко описывающим проблему.
+- GET-запрос к `/api/random_word` получает случайное слово.
+- GET-запрос к `/api/explain_plain?word=some` возвращает текст объяснения к слову some, как есть. Видимо, скоро мы удалим этот метод в пользу двух следующих.
+- GET-запрос к `/api/explain?word=some` возвращает [JSON-объект](http://json.org) (попросту словарь), смотри формат в [описании схем](https://github.com/hatbot-team/hatbot/blob/json-schemas/server/schemas.py) или в примере.
+- GET-запрос к `/api/explain_list?word=some` возвращает список всех объяснений слова some в виде json-списка объёктов из предыдущего пункта
+- POST-запрос к `/api/score` отправляет один отчёт о попытке объяснения, смотри пример. [Схема тела запроса](https://github.com/hatbot-team/hatbot/blob/json-schemas/server/schemas.py).
+- POST-запрос к `/api/chat_log` отправляет лог чата, предположительная версия формата всё в том же файле со схемами.
 
 ```python3
 >>> import requests
 >>> import json
 >>> host = 'http://hatbot.me' # или 'http://127.0.0.1:8080', если сервер локальный
->>> r = requests.get(host + '/random_word')
+>>> r = requests.get(host + '/api/random_word')
 >>> r
 <Response [200]>
 >>> r.text
-'альфа'
+'рыба'
 >>> word = r.text
->>> r = requests.get(host + '/explain?word={}'.format(word))
+>>> r = requests.get(host + '/api/explain?word={}'.format(word))
 >>> r
 <Response [200]>
->>> e = json.loads(r.text)
->>> e
-{'id': {'py/Explanation': {'source': 'PhraseologicalSource',
-'key': {'py/tuple': [7, 0]}}}, 'text': '*пропуск* и омега'}
->>> e['text']
-'*пропуск* и омега'
->>> report = dict()
->>> report['result'] = 'SUCCESS'
->>> report['id'] = e['id']
->>> r = requests.post(host + '/statistics/update', data=json.dumps(report))
+>>> j = json.loads(r.text)
+>>> j
+{'word': 'рыба', 'id': 'SG8JAsNFZ_wt-zdye1NMDadXVU65wHg72ytW9g==', 'text': 'Животное, дышащее жабрами', 'asset': 'Crosswords'}
+>>> report = {'expl_id': j['id'], 'verdict': 'EXACT', 'client_app': 'test'}
+>>> r = requests.post(host + '/api/score', data=json.dumps(report), headers={'Content-Type': 'application/json'})
 >>> r
-<Response [415]> # так задумано
->>> r = requests.post(host + '/statistics/update', data=json.dumps(report), headers={'Content-Type': 'application/json'})
->>> r
-<Response [200]> # успех, мы сообщили, что успешно объяснили объяснением '*пропуск* и омега'
+<Response [200]>
 ```
-
-Здесь специально использован стандартный модуль [json](https://docs.python.org/3.3/library/json.html), а не [utils.json_hooks](https://github.com/Skird/hatbot/wiki/%D0%9C%D0%BE%D0%B4%D1%83%D0%BB%D1%8C-utils.json_hooks), чтобы продемонстрировать, на что будет похож результат, скажем, на Java.
