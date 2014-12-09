@@ -12,7 +12,7 @@
 ```python3
 >>> import requests
 >>> import json
->>> host = 'http://hatbot.me' # или 'http://127.0.0.1:8080', если сервер локальный
+>>> host = 'http://127.0.0.1:8080' # , если сервер локальный. если мы прям в продукшн, 'http://hatbot.me'
 >>> r = requests.get(host + '/api/random_word')
 >>> r
 <Response [200]>
